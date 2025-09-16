@@ -1,0 +1,43 @@
+
+
+Base URL : http://localhost:5000
+Format : JSON | Méthodes : GET, DELETE
+
+
+1. Accueil
+GET / → Message + endpoints
+Exemple :
+curl http://localhost:5000/
+
+
+2. Coordonnées d’une ville
+GET /coords/<city>
+Exemple :
+curl http://localhost:5000/coords/Paris
+Réponse :
+{"city":"Paris","coordinates":{"latitude":48.85,"longitude":2.32},"country":"France"}
+
+
+3. Distance entre 2 villes
+GET /distance?from=<ville>&to=<ville>
+Exemple :
+curl "http://localhost:5000/distance?from=Paris&to=Lyon"
+Réponse :
+{"from":{"city":"Paris"},"to":{"city":"Lyon"},"distance":{"distance_km":462.34,"duration_minutes":275.12}}
+
+4. Historique
+GET /history
+Exemple :
+curl http://localhost:5000/history
+
+5. Vider l’historique
+DELETE /history
+Exemple :
+curl -X DELETE http://localhost:5000/history
+
+
+Codes HTTP
+200 OK
+400 Bad Request
+404 Not Found
+500 Internal Server Error
